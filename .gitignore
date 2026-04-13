@@ -1,0 +1,5 @@
+bin/
+server/ui/dist/
+ui/node_modules/
+ui/dist/
+*.test

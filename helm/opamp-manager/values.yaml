@@ -1,0 +1,31 @@
+replicaCount: 1
+
+image:
+  repository: opamp-manager
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# REST API + embedded UI port
+service:
+  api:
+    port: 8080
+    type: ClusterIP
+  # OpAMP WebSocket port — agents connect here.
+  # Use LoadBalancer or NodePort if agents run outside the cluster.
+  opamp:
+    port: 4320
+    type: ClusterIP
+
+ingress:
+  enabled: false
+  className: ""
+  host: opamp-manager.example.com
+  tls: []
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
